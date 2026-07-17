@@ -1,1 +1,38 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global reset and popup-friendly layout */
+html, body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* Compact popup variables */
+:root {
+  --fp-width: 360px;
+  --fp-accent: #5563f7;
+  --fp-accent-2: #6e57f2;
+  --fp-bg: linear-gradient(180deg, rgba(85,99,247,0.08) 0%, rgba(110,87,242,0.06) 100%);
+  --fp-surface: #ffffff;
+  --fp-muted: #6b7280;
+  --fp-radius: 10px;
+}

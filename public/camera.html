@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+        }
+        video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        canvas {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <video id="cameraFeed" autoplay muted playsinline></video>
+    <canvas id="canvas"></canvas>
+    <script>
+        const video = document.getElementById('cameraFeed');
+
+        async function initCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 },
+                        facingMode: 'user'
+                    },
+                    audio: false
+                });
+
+                video.srcObject = stream;
+                video.muted = true;
+                video.playsInline = true;
+
+                // Informa ao parent que a câmera foi inicializada
+                window.parent.postMessage({
+                    type: 'CAMERA_READY',
+                    success: true
+                }, '*');
+
+                console.log('Câmera inicializada com sucesso');
+            } catch (error) {
+                console.error('Erro ao acessar câmera:', error);
+                window.parent.postMessage({
+                    type: 'CAMERA_READY',
+                    success: false,
+                    error: error.message
+                }, '*');
+            }
+        }
+
+        // Aguarda o DOM estar pronto
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initCamera);
+        } else {
+            initCamera();
+        }
+
+        // Responde a mensagens do parent
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'GET_VIDEO_ELEMENT') {
+                // Retorna informações sobre o vídeo
+                window.parent.postMessage({
+                    type: 'VIDEO_INFO',
+                    width: video.videoWidth,
+                    height: video.videoHeight,
+                    readyState: video.readyState
+                }, '*');
+            }
+        });
+    </script>
+</body>
+</html>

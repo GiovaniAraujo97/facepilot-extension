@@ -1,0 +1,7 @@
+{
+  "name": "com.facepilot.native",
+  "description": "FacePilot native host para controle de mouse no Windows",
+  "path": "C:\\giovani\\workspace\\facepilot\\extension\\native-host\\facepilot_native_host.cmd",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://llchjdbfgckefabkmalkmocpjbfmcnfc/"]
+}

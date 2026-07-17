@@ -36,6 +36,20 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Testing as a Chrome Extension
+
+`ng serve` only starts the Angular development server for the local UI. It does not package or run the Chrome extension itself.
+
+To test the extension in Chrome:
+
+1. Run `npm run build` or `npm run build:extension`.
+2. Open `chrome://extensions` in Chrome.
+3. Enable `Developer mode`.
+4. Click `Load unpacked` and select the `dist/extension` folder.
+5. Reload the extension after any code change.
+
+The extension uses `public/manifest.json`, `public/content.js`, and `public/background.js`, and these files are copied into the build output automatically.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
